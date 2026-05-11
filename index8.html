@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Otomasi Perpustakaan Digital</title>
+    
+    <style>
+        /* (Kode CSS ini sama persis dengan sebelumnya, tidak ada yang diubah) */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; color: #333; margin: 0; padding: 40px 20px; }
+        h1 { color: #2c3e50; text-align: center; border-bottom: 3px solid #3498db; padding-bottom: 15px; margin-bottom: 10px; }
+        .deskripsi-sistem { text-align: center; font-size: 16px; color: #555; margin-bottom: 30px; }
+        
+        .wadah-pencarian { max-width: 1000px; margin: 0 auto 20px auto; display: flex; gap: 10px; }
+        .input-pencarian { flex-grow: 1; padding: 12px 15px; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; font-family: inherit; transition: border-color 0.3s; }
+        .input-pencarian:focus { outline: none; border-color: #3498db; box-shadow: 0 0 5px rgba(52, 152, 219, 0.3); }
+        .tombol-cari { background-color: #3498db; color: white; border: none; padding: 12px 24px; border-radius: 6px; font-size: 16px; font-weight: bold; cursor: pointer; transition: background-color 0.3s; }
+        .tombol-cari:hover { background-color: #2980b9; }
+
+        .wadah-tabel { width: 100%; max-width: 1000px; margin: 0 auto 30px auto; overflow-x: auto; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; background-color: #ffffff; }
+        th { background-color: #3498db; color: #ffffff; padding: 15px; text-align: left; font-weight: 600; white-space: nowrap; }
+        td { padding: 12px 15px; border-bottom: 1px solid #eeeeee; }
+        tr:hover { background-color: #f8fbff; }
+
+        .wadah-tombol { text-align: center; }
+        .tombol-utama { display: inline-block; background-color: #2ecc71; color: white; padding: 12px 28px; text-decoration: none; border-radius: 6px; font-weight: bold; font-size: 15px; transition: all 0.3s ease; box-shadow: 0 2px 5px rgba(46, 204, 113, 0.4); box-sizing: border-box; }
+        .tombol-utama:hover { background-color: #27ae60; box-shadow: 0 4px 8px rgba(46, 204, 113, 0.6); transform: translateY(-2px); }
+
+        @media screen and (max-width: 600px) {
+            body { padding: 15px 10px; }
+            h1 { font-size: 22px; }
+            th, td { padding: 8px 10px; font-size: 14px; }
+            .wadah-pencarian { flex-direction: column; }
+            .tombol-cari { width: 100%; }
+            .tombol-utama { display: block; width: 100%; font-size: 16px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Sistem Informasi Perpustakaan</h1>
+    <p class="deskripsi-sistem">Antarmuka katalog literatur untuk mendukung transformasi digital dan otomasi layanan.</p>
+
+    <div class="wadah-pencarian">
+        <input type="text" id="inputPencarian" class="input-pencarian" placeholder="Masukkan kata kunci (Judul, Penulis, atau Kategori)...">
+        <button class="tombol-cari">Cari</button>
+    </div>
+
+    <div class="wadah-tabel">
+        <table id="tabelKatalog">
+            <tr>
+                <th>No.</th>
+                <th>Judul Buku</th>
+                <th>Penulis</th>
+                <th>Tahun</th>
+                <th>Kategori</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Transformasi Digital: Panduan Komprehensif Otomasi Perpustakaan Berbasis Internet</td>
+                <td>Muhalfin Ramadhan</td>
+                <td>2026</td>
+                <td>Otomasi Perpustakaan</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Manajemen Perpustakaan Digital</td>
+                <td>Tim Akademik</td>
+                <td>2025</td>
+                <td>Manajemen</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Desain Web Software Perpustakaan</td>
+                <td>Ahli Sistem</td>
+                <td>2026</td>
+                <td>Teknologi Informasi</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="wadah-tombol">
+        <a href="#" class="tombol-utama">+ Tambah Koleksi Baru</a>
+    </div>
+
+    <script>
+        // 1. Ambil elemen input dan tabel berdasarkan ID yang kita buat tadi
+        const inputPencarian = document.getElementById("inputPencarian");
+        const tabel = document.getElementById("tabelKatalog");
+        // Ambil semua elemen baris (tr) yang ada di dalam tabel
+        const barisTabel = tabel.getElementsByTagName("tr");
+
+        // 2. Tambahkan "pendengar" (event listener) yang aktif setiap kali tombol keyboard dilepas (keyup)
+        inputPencarian.addEventListener("keyup", function() {
+            
+            // Ambil teks yang diketik pengguna, dan ubah menjadi huruf kecil (agar pencarian tidak sensitif huruf besar/kecil)
+            const kataKunci = inputPencarian.value.toLowerCase();
+
+            // 3. Lakukan perulangan (loop) untuk memeriksa setiap baris tabel.
+            // Kita mulai dari i = 1 (bukan 0) untuk melewati baris pertama yang berisi Judul Kolom (Header)
+            for (let i = 1; i < barisTabel.length; i++) {
+                
+                // Ambil semua sel data (td) di dalam baris yang sedang diperiksa
+                const selData = barisTabel[i].getElementsByTagName("td");
+                let adaKecocokan = false;
+
+                // Periksa setiap sel dalam baris tersebut (Judul, Penulis, Tahun, dll)
+                for (let j = 0; j < selData.length; j++) {
+                    if (selData[j]) {
+                        // Jika teks di dalam sel tersebut mengandung kata kunci yang diketik
+                        if (selData[j].innerText.toLowerCase().indexOf(kataKunci) > -1) {
+                            adaKecocokan = true;
+                            break; // Berhenti memeriksa sel lain di baris ini jika sudah ketemu kecocokan
+                        }
+                    }
+                }
+
+                // 4. Jika ada sel yang cocok, tampilkan barisnya. Jika tidak, sembunyikan barisnya.
+                if (adaKecocokan) {
+                    barisTabel[i].style.display = ""; // Mengembalikan ke tampilan semula
+                } else {
+                    barisTabel[i].style.display = "none"; // Menyembunyikan baris
+                }
+            }
+        });
+    </script>
+
+</body>
+</html>
